@@ -1,0 +1,3 @@
+"The treble sounds less tinny / less harsh." (TX pulses modified)
+
+The RDS TX seems better (better treble)... better audio... (2 CPU allows it) but less optimized than C5...
