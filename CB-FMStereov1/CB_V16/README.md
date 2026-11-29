@@ -4,3 +4,9 @@ Move toward Mono to reduce hiss on weak signals. Move toward Stereo for wider st
 
 > [!NOTE]
 > It has come to my attention that numerous websites now depend upon version V15 of my project. To safeguard against the loss or alteration of files, I shall leave V15 untouched and begin work on a new version: V16. In doing so, I remain free to experiment and tinker as I please, and no existing reference will be broken. The discovery of future versions, I leave to you.
+>
+> <img width="815" height="590" alt="Capture d’écran 2026-11-29 092921" src="https://github.com/user-attachments/assets/d81925b4-db9f-42a5-a790-77d507bb57f4" />
+
+"The project is getting mature in terms of audio quality, and I'm refining the details. Now let's put the cherry on top."
+
+
