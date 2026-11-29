@@ -1,4 +1,4 @@
-No Change; only copy from V15
+No Change; only copied from V15
 
 WARNING !!!  ±50 kHz only... don't listen to ±75 kHz with this version.
 
