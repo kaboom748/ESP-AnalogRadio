@@ -10,3 +10,9 @@ Move toward Mono to reduce hiss on weak signals. Move toward Stereo for wider st
 "The project is getting mature in terms of audio quality, and I'm refining the details. Now let's put the cherry on top."
 
 
+
+
+ESP32c5 have better quality in TX (PDM x8)
+
+
+
