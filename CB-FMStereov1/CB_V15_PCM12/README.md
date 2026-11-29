@@ -7,6 +7,7 @@
 # CB FM Stereo V15 PCM12
 
 CB_FM_STEREO-Universal-EQv2.html - EQUALIZER
+
 CB_FM_STEREO-Universal-EQv4.html - Noise reduction (RX)
 
 <img width="523" height="629" alt="Capture d’écran 2026-11-23 160825" src="https://github.com/user-attachments/assets/95b09988-1da8-4667-9750-38a46c5bde54" />
