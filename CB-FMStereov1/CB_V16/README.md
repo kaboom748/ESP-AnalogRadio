@@ -1,6 +1,4 @@
-ALPHA VERSION !!!!!!!!!!!!!!!!! warning
-
-
+Move toward Mono to reduce hiss on weak signals. Move toward Stereo for wider stereo separation.
 
 <img width="1099" height="184" alt="Capture d’écran 2026-11-29 083406" src="https://github.com/user-attachments/assets/f9d1ade6-094c-4b9d-bf8c-9dfb3aa4efc0" />
 
