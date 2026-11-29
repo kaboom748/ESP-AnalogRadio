@@ -1,2 +1,4 @@
+<img width="1099" height="184" alt="Capture d’écran 2026-11-29 083406" src="https://github.com/user-attachments/assets/f9d1ade6-094c-4b9d-bf8c-9dfb3aa4efc0" />
+
 > [!NOTE]
 > It has come to my attention that numerous websites now depend upon version V15 of my project. To safeguard against the loss or alteration of files, I shall leave V15 untouched and begin work on a new version: V16. In doing so, I remain free to experiment and tinker as I please, and no existing reference will be broken. The discovery of future versions, I leave to you.
