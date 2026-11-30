@@ -2,6 +2,8 @@
 
 <img width="1672" height="941" alt="ee4f7ba3-46c0-41da-b78a-86013a9b8c38" src="https://github.com/user-attachments/assets/30a9d355-424f-490b-8172-a2a241b1bdec" />
 
+V16 on ESP32C5v2
+
 
 PCM 12 bits (high quality analog audio for a cheap WIFI chip...).... RX-HQ-EXAMPLE-FMStereo.mp4
 <img width="1536" height="1024" alt="Image ChatGPT 23 nov  2026, 15_38_18" src="https://github.com/user-attachments/assets/644a40d8-7ed7-4401-b829-825c30caeb24" />
