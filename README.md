@@ -2,7 +2,7 @@
 
 <img width="1672" height="941" alt="ee4f7ba3-46c0-41da-b78a-86013a9b8c38" src="https://github.com/user-attachments/assets/30a9d355-424f-490b-8172-a2a241b1bdec" />
 
-V16 on ESP32C5v2
+V16 use coprocessor and PDM 10,16 and 18 bits
 
 
 PCM 12 bits (high quality analog audio for a cheap WIFI chip...).... RX-HQ-EXAMPLE-FMStereo.mp4
