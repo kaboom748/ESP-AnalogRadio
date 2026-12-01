@@ -25,5 +25,5 @@ Move toward Mono to reduce hiss on weak signals. Move toward Stereo for wider st
 | **ESP32-C5** | FULL PDM16 | 1,92 MHz | 39,0625 kHz | **2,441 kHz** |
 | **ESP32-C6** | FULL PDM10 | 1,20 MHz | 39,0625 kHz | **3,906 kHz** |
 
-
+It's absolutely insane to push the ESP32 this far! One 240 MHz core handles the entire stereo DSP pipeline, while the other is fully dedicated to precision NCO switching using full 18-cell PDM at 2.16 MHz. All on a single ESP32 chip!
 
