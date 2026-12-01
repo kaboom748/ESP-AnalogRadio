@@ -19,5 +19,11 @@ Move toward Mono to reduce hiss on weak signals. Move toward Stereo for wider st
 
 🍒ESP32c6 have better quality in TX (FULL PDM 10 on V2)
 
+| Processeur | Modulation | Cadence PDM | Pas NCO natif | Résolution dithering |
+|---|---|---|---|---|
+| **ESP32 Dual-Core** | FULL PDM18 | 2,16 MHz | 39,0625 kHz | **2,170 kHz** |
+| **ESP32-C5** | FULL PDM16 | 1,92 MHz | 39,0625 kHz | **2,441 kHz** |
+| **ESP32-C6** | FULL PDM10 | 1,20 MHz | 39,0625 kHz | **3,906 kHz** |
+
 
 
