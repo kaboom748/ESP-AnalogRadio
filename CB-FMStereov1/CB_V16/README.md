@@ -1,6 +1,3 @@
-[V2: Bogue à corriger: On a de la qualité audio mais on perd la phase commune des 2 porteuses qui se renforcent. Donc moins d'immunité au bruit.]
-
-
 "Ne sous-estimez jamais le pouvoir de l'analogique. On baisse la qualité de l'analogique pour nous faire passer a une autre technologie :P (ça s'est déjà vu)"
 
 
