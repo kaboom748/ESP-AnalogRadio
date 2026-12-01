@@ -13,11 +13,11 @@ Move toward Mono to reduce hiss on weak signals. Move toward Stereo for wider st
 "The project is getting mature in terms of audio quality, and I'm refining the details. Now let's put the cherry on top."
 
 
-ESP32 have better quality in TX (FULL PDM 18 on V2)
+🍒ESP32 have better quality in TX (FULL PDM 18 on V2)
 
-ESP32c5 have better quality in TX (FULL PDM 16 on V2)
+🍒ESP32c5 have better quality in TX (FULL PDM 16 on V2)
 
-ESP32c6 have better quality in TX (FULL PDM 10 on V2)
+🍒ESP32c6 have better quality in TX (FULL PDM 10 on V2)
 
 
 
