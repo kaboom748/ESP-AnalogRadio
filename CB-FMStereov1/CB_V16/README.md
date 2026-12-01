@@ -15,7 +15,7 @@ Move toward Mono to reduce hiss on weak signals. Move toward Stereo for wider st
 
 
 
-ESP32c5 have better quality in TX (PDM x8)
+ESP32c5 have better quality in TX (FULL PDM 16 on V2)
 
 
 
