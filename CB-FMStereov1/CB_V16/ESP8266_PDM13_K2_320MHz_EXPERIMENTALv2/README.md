@@ -1,3 +1,4 @@
+
 see notice on V1
 
 
@@ -6,4 +7,6 @@ see notice on V1
 
 <img width="692" height="325" alt="Capture d’écran 2026-12-04 121257" src="https://github.com/user-attachments/assets/83fe8453-ddc8-471f-bb18-bba63368ee64" />
 LOW APWR on RX from ESP32 to ESP8266!!! (known issue)
+
+<img width="844" height="690" alt="Capture d’écran 2026-12-04 121544" src="https://github.com/user-attachments/assets/f20a09af-c158-4981-9d14-19c245b7fc35" />
 
