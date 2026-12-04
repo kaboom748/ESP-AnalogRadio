@@ -21,7 +21,7 @@ Move toward Mono to reduce hiss on weak signals. Move toward Stereo for wider st
 
 🍒ESP8266 "Chéri(cherry) j'ai overclocké la cerise à 320mhz o_O " (FULL PDM Experimental)
 On manquait de jus donc j'ai squizzé la cerise -_-
-L'ESP - 82 - 60 - C6 sonne un peu plus que le ESP32-C6.... avec ce hack
+L'ESP - 82 - 60 - C6 sonne un peu plus comme le ESP32-C6.... avec ce hack
 
 | Processeur | Modulation | Cadence PDM | Pas NCO natif | Résolution dithering |
 |---|---|---|---|---|
