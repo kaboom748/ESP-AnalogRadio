@@ -1,6 +1,7 @@
 <mark>ESP-AnalogRadio/CB-FMStereov1/CB_V15_PCM12 - ESP8266 ESP32-C5 ESP32-C6 ESP32 SUPPORTED</mark>
 
 <img width="1672" height="941" alt="ee4f7ba3-46c0-41da-b78a-86013a9b8c38" src="https://github.com/user-attachments/assets/30a9d355-424f-490b-8172-a2a241b1bdec" />
+<img width="1024" height="1536" alt="Image ChatGPT 4 déc  2026, 15_34_28" src="https://github.com/user-attachments/assets/7851c7b7-9c00-474f-aa73-4cf93e0ed0d4" />
 
 V16 use coprocessor and PDM 10,16 and 18 cells
 
