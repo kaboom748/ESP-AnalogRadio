@@ -1,3 +1,6 @@
+***Lower RF TX Power on ESP32 (ESP32 TX will be OK on RX from ESP8266)
+***Adjust APWR on both side.... 
+
 <img width="2048" height="1770" alt="download" src="https://github.com/user-attachments/assets/1f638858-bfe4-4e96-9218-ca28a5174cf8" />
 
 # ESP8266 PDM13 K2 at 320 MHz
