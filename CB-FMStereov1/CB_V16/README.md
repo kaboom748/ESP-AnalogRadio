@@ -25,7 +25,7 @@ On manquait de jus donc j'ai squizzé la cerise -_-
 L'ESP - 82 - 60 - C6 sonne un peu plus comme le ESP32-C6.... avec ce hack
 En tout cas.... la cerise a sonne bien en t________k :P 
 
-"tout ça est parti d'une idée cet été... au mois de juillet... je me disais que ces ESP là sont "sous-estimés" y moyen de faire de quoi avec ça... de là le reverse-engineering et maintenant la radio... " 
+"tout ça est parti d'une idée cet été... au mois de juillet... je me disais que ces ESP là sont "sous-estimés" ya moyen de faire de quoi avec ça... de là le reverse-engineering et maintenant la radio... " 
 
 | Processeur | Modulation | Cadence PDM | Pas NCO natif | Résolution dithering |
 |---|---|---|---|---|
