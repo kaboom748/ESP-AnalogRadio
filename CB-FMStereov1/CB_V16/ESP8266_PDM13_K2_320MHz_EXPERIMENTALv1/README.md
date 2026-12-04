@@ -1,3 +1,8 @@
+Experimental 320 MHz overclock
+
+Some ESP8266 boards may fail to reach or sustain 320 MHz. To reduce startup risk, the firmware boots at 160 MHz and initializes the radio before attempting the switch to 320 MHz. It checks the clock before continuing. If the check fails, it aborts the operation and attempts to return to 160 MHz.
+
+
 ***Lower RF TX Power on ESP32 (ESP32 TX will be OK on RX from ESP8266)
 ***Adjust APWR on both side.... 
 
