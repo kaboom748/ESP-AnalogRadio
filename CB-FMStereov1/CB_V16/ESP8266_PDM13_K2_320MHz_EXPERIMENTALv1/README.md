@@ -1,3 +1,4 @@
+<img width="1440" height="464" alt="download" src="https://github.com/user-attachments/assets/69f43749-2d5f-4126-a0ea-381cfcc8f7ce" />
 Experimental 320 MHz overclock
 
 Some ESP8266 boards may fail to reach or sustain 320 MHz. To reduce startup risk, the firmware boots at 160 MHz and initializes the radio before attempting the switch to 320 MHz. It checks the clock before continuing. If the check fails, it aborts the operation and attempts to return to 160 MHz.
