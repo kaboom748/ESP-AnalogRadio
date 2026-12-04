@@ -19,7 +19,7 @@ Move toward Mono to reduce hiss on weak signals. Move toward Stereo for wider st
 
 🍒ESP32c6 have better quality in TX (FULL PDM 10 on V3)
 
-🍒 Chéri j'ai overclocké la cerise à 320mhz (cherry) ESP8266 o_O (FULL PDM Experimental)
+🍒ESP8266 "Chéri(cherry) j'ai overclocké la cerise à 320mhz o_O " (FULL PDM Experimental)
 
 | Processeur | Modulation | Cadence PDM | Pas NCO natif | Résolution dithering |
 |---|---|---|---|---|
