@@ -1,3 +1,5 @@
+<img width="2048" height="1770" alt="download" src="https://github.com/user-attachments/assets/1f638858-bfe4-4e96-9218-ca28a5174cf8" />
+
 # ESP8266 PDM13 K2 at 320 MHz
 
 Open `ESP8266_PDM13_K2_320MHz.ino` in Arduino IDE. Keep the `src` folder next
