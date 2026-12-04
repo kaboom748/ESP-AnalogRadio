@@ -1,4 +1,5 @@
-
+"Étonnamment, les ESP8266 que jai essayé n'ont aucun problème avec le 320mhz.... il est overclocké graduellement..."  :)
+ 
 see notice on V1
 
 
