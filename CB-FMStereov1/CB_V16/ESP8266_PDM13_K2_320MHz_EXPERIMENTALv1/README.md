@@ -3,6 +3,15 @@
 
 <img width="2048" height="1770" alt="download" src="https://github.com/user-attachments/assets/1f638858-bfe4-4e96-9218-ca28a5174cf8" />
 
+TX audio comparison
+Same ESP8266, fixed antenna, and the same PCM12 test signal. Received RF levels matched within 0.18 dB, and measured 1 kHz peak FM deviation matched within 11 Hz.
+HackRF measurement	Stock V2	PDM13 K2, two takes
+8 kHz stereo SINAD	22.6–22.7 dB	24.1–25.7 dB
+14 kHz stereo SINAD	20.5–20.9 dB	22.1–24.1 dB
+14 kHz mono-only SINAD	41.2 dB	32.6–33.3 dB
+1 kHz stereo separation	39.2–39.7 dB	30.7–32.4 dB
+Local-oscillator spur, 312.5 kHz below the carrier	≈ −39 dBc	≈ −20 dBc
+
 # ESP8266 PDM13 K2 at 320 MHz
 
 Open `ESP8266_PDM13_K2_320MHz.ino` in Arduino IDE. Keep the `src` folder next
