@@ -9,6 +9,8 @@ Some ESP8266 boards may fail to reach or sustain 320 MHz. To reduce startup risk
 
 <img width="2048" height="1770" alt="download" src="https://github.com/user-attachments/assets/1f638858-bfe4-4e96-9218-ca28a5174cf8" />
 
+<img width="1760" height="1058" alt="download (1)" src="https://github.com/user-attachments/assets/805c19e3-0fb8-4126-af40-dd34aec35639" />
+
 # ESP8266 PDM13 K2 at 320 MHz
 
 Open `ESP8266_PDM13_K2_320MHz.ino` in Arduino IDE. Keep the `src` folder next
