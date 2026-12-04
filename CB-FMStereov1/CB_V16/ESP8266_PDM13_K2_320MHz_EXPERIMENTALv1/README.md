@@ -1,0 +1,20 @@
+# ESP8266 PDM13 K2 at 320 MHz
+
+Open `ESP8266_PDM13_K2_320MHz.ino` in Arduino IDE. Keep the `src` folder next
+to the sketch. Select the following settings, then click **Verify**.
+
+| Arduino IDE setting | Value |
+|---|---|
+| ESP8266 board package | 3.1.2 |
+| Board | LOLIN(WEMOS) D1 R2 & mini |
+| CPU Frequency | 160 MHz |
+| Flash Size | 4MB (FS:1MB OTA:~1019KB) |
+| MMU | 16KB cache + 48KB IRAM (IRAM) |
+
+The firmware applies the 320 MHz dynamic clock profile at run time. The
+firmware defaults to PDM13 and retains the original PDM10 fallback when
+more than one cell deadline is missed in a block. IRAM placement is
+specified in the sources.
+
+Arduino IDE builds with its standard linker layout, so its binary can
+differ byte for byte from the earlier bench image.
