@@ -1,5 +1,7 @@
 "On approche de la perfection :P" 
+
 "On peut imaginer pluguer un micro - haut parleur en i2s et se passer du HTML.... À SUIVRE"
+
 "On peut imaginer connecter un buzzer sur une GPIO directement et avoir un PDM 1 bit et écouter la musique réellement envoyée/recue dans le ESP."
 
 You can re-enable the 75 µs de-emphasis whenever you want. (You have almost all the settings at your fingertips.)
