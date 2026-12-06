@@ -33,6 +33,9 @@ En tout cas.... la cerise a sonne bien en t________k :P
 "tout ça est parti d'une idée cet été... au mois de juillet... je me disais que ces ESP là sont "sous-estimés" ya moyen de faire de quoi avec ça... de là le reverse-engineering et maintenant la radio... " 
 je me demande même qui a eu l'idée en premier... moi ? ou j'ai inspiré d'autres gens à le faire pour le ESP32 ? En tout cas... le esp8266 c moi qui l'a fait.
 
+"Conduire une IA c'Est comme conduire une voiture. Ta beau avoir une Ferrari; si tu ne sais pas conduire; alors tu ponderas pas de projets exceptionnels. Je savais déjà très bien coder d'avance... 
+Donne moi une IA et c'est majeur..."
+
 | Processeur | Modulation | Cadence PDM | Pas NCO natif | Résolution dithering |
 |---|---|---|---|---|
 | **ESP32 Dual-Core** | FULL PDM18 | 2,16 MHz | 39,0625 kHz | **2,170 kHz** |
