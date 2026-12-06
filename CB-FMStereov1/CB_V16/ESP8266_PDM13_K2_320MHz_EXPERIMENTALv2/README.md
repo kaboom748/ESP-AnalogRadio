@@ -1,6 +1,8 @@
+
 "Étonnamment, les ESP8266 que jai essayé n'ont aucun problème avec le 320mhz.... il est overclocké graduellement..."  :)
 
-
+<img width="1138" height="881" alt="Capture d’écran 2026-12-05 213725" src="https://github.com/user-attachments/assets/88d5a818-765c-4874-9856-6e44f67629c6" />
+"Les données RDS sont très distinctes... selon moi le ESP8266 est plus précis que les ESP32 !??!!?!??!"
 
 ESP-01 TESTED also... (heatsink plz...)
  
