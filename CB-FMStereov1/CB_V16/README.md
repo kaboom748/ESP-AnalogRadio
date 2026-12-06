@@ -1,5 +1,7 @@
 "On approche de la perfection :P" 
 
+You can re-enable the 75 µs de-emphasis whenever you want. (You have almost all the settings at your fingertips.)
+
 <img width="704" height="761" alt="Capture d’écran 2026-12-05 190502" src="https://github.com/user-attachments/assets/6f8e4d88-0b17-41fe-8844-6a7b5989dd6a" />
 <img width="1024" height="1536" alt="Image ChatGPT 4 déc  2026, 15_34_28" src="https://github.com/user-attachments/assets/2abd5288-7ee8-4732-b38b-6ab32441bccd" />
 "Ne sous-estimez jamais le pouvoir de l'analogique. On baisse la qualité de l'analogique pour nous faire passer a une autre technologie :P (ça s'est déjà vu)"
