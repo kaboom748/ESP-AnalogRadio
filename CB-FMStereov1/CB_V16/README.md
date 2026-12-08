@@ -1,3 +1,5 @@
+"crypt.mp4....  exemple de cryptage analogique réussi de mon côté en circuit fermé. MAIS JE NE VOUS DONNERAI PAS LA RECETTE. On a pas le droit en radioamateur"
+
 "On approche de la perfection :P" 
 
 "On peut imaginer pluguer un micro - haut parleur en i2s et se passer du HTML.... À SUIVRE"
