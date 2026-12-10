@@ -1,3 +1,7 @@
+"Disons que la station de Radio a un ratio de qualité/prix vraiment haute pour son prix............ -_-"
+"C pas parfait mais c potable en t_______k"
+
+
 <img width="463" height="362" alt="Capture d’écran 2026-12-10 174309" src="https://github.com/user-attachments/assets/552c2b37-6f37-4a9c-854f-ce0253d52668" />
 Very cheap ? :)
 
