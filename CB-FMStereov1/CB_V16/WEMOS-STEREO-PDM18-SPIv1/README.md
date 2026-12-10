@@ -1,4 +1,4 @@
-"Disons que la station de Radio a un ratio de qualité/prix vraiment haute pour son prix............ -_-"
+"Disons que la station de Radio a un ratio de qualité/prix vraiment haut pour son prix............ -_-"
 "C pas parfait mais c potable en t_______k"
 
 
