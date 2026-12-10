@@ -1,6 +1,10 @@
+<img width="463" height="362" alt="Capture d’écran 2026-12-10 174309" src="https://github.com/user-attachments/assets/552c2b37-6f37-4a9c-854f-ce0253d52668" />
+Very cheap ? :)
+
 # CB FM Stereo V16 on two WEMOS D1 minis
 
-SPI firmware v1.1 splits the ESP8266 stereo FM radio across two WEMOS D1 mini boards. The controller **COM27** connects to the V16 browser interface, handles FM reception, and builds the transmit multiplex. The modulator **COM28** receives the multiplex over SPI and transmits RF in **PDM18** at startup. This is the single-receiver release.
+SPI firmware v1.1 splits the ESP8266 stereo FM radio across two WEMOS D1 mini boards. The controller **COM27** connects to the V16 browser interface, handles FM 
+reception, and builds the transmit multiplex. The modulator **COM28** receives the multiplex over SPI and transmits RF in **PDM18** at startup. This is the single-receiver release.
 
 ## 1. Flash both boards
 
