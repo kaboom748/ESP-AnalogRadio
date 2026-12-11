@@ -1,3 +1,4 @@
+<img width="820" height="738" alt="Capture d’écran 2026-12-10 191756" src="https://github.com/user-attachments/assets/db372142-ba0d-4e08-ad1e-3420c33076ed" />
 "Disons que la station de Radio a un ratio de qualité/prix vraiment haut pour son prix............ -_-"
 "C pas parfait mais c potable en t_______k"
 
