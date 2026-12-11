@@ -37,14 +37,30 @@ inline __attribute__((always_inline)) void serviceHost(TxSession& session) {
     (void)pcmCreditStep<Prefill>(session.stats.millis);
 }
 
-static IRAM_ATTR bool prefillLink(TxSession& session) {
+enum class PrefillResult : uint8_t { Play, Cancelled, Fault };
+
+static IRAM_ATTR PrefillResult prefillLink(TxSession& session) {
     constexpr unsigned SettlingMs = 250;
+    constexpr unsigned NoInputMs = 750;
     constexpr unsigned ReadyBytes = 512 + 4;
     const unsigned needed = (pcmTxFlow ? PcmTxFlowPrefillFrames : PcmTxLegacyPrefillFrames) * PcmTxMpxPerFrame;
     unsigned readyRemaining = ReadyBytes;
     uint32_t readyAt = 0;
+    uint32_t firstReadyAt = 0;
+    bool announcedReady = false;
     for (;;) {
-        serviceHost<true>(session);
+        #if LIVE_ENABLE_RX
+        // RX may already have read a STOP following TXFLOW. Replay it before
+        // consulting the FIFO, without consuming anything after STOP.
+        uint8_t queued;
+        if (!pcmStopRequested && !pcmRxFinishPending && !pcmRxBytePending && pcmRxCommands.pop(queued)) {
+            ++pcmTxRuntimeBytes;
+            pcmAcceptByteSlice(queued);
+        } else
+        #endif
+        {
+            serviceHost<true>(session);
+        }
         if (!readyRemaining && !pcmTxRuntimeBytes && session.stats.millis - readyAt >= 25u &&
             pcmCreditStage == PcmCreditStage::Idle) {
             readyRemaining = ReadyBytes;
@@ -52,16 +68,24 @@ static IRAM_ATTR bool prefillLink(TxSession& session) {
         }
         if (readyRemaining && uartSend(readyRemaining > 4u ? 0 : 0xefu) && --readyRemaining == 0u) {
             readyAt = session.stats.millis;
+            if (!announcedReady) firstReadyAt = readyAt;
+            announcedReady = true;
             pcmTxFlowReady = pcmTxFlow;
         }
-        if (pcmTxProtocolError || (head == tail && pcmStopRequested)) return false;
+        if (pcmTxProtocolError) return PrefillResult::Fault;
+        if (head == tail && pcmStopRequested) return PrefillResult::Cancelled;
+        // The stock HTML releases PTT without sending STOP. With a completed
+        // READY and no host bytes, close the empty session and resume receive.
+        if (announcedReady && !pcmTxRuntimeBytes && session.stats.millis - firstReadyAt >= NoInputMs) {
+            return PrefillResult::Cancelled;
+        }
         const bool shortBurst = head != tail && (pcmStopRequested ||
             session.stats.millis - session.lastInput >= PcmTxShortPrefillQuietMs);
         if (session.stats.millis >= SettlingMs && (head - tail >= needed || shortBurst)) {
             pcmTxLastCreditPoll = UINT32_MAX;
-            return true;
+            return PrefillResult::Play;
         }
-        if (session.stats.millis >= 1800u) return false;
+        if (session.stats.millis >= 1800u) return PrefillResult::Fault;
     }
 }
 
@@ -144,9 +168,9 @@ static IRAM_ATTR const char* playLink(TxSession& session) {
     }
 }
 
-static IRAM_ATTR bool finishLink(TxSession& session) {
+static IRAM_ATTR bool finishLink(TxSession& session, bool linkStarted) {
     bool sent = true;
-    if (session.sampleCount) {
+    if (linkStarted) {
         for (unsigned index = session.sampleCount * 2u; index < FrontendLink::BytesPerBlock; ++index) {
             session.payload[index] = 0;
         }
@@ -184,8 +208,6 @@ LIVE_REALTIME_ENTRY void transmit(uint8_t power, bool flow) {
     head = tail = 0;
     resetPcmTx(flow);
     if (!LivePlatform::boostFrontendClock(runningClock)) { text("ERR CLOCK320\n");return; }
-    uartFlushRx();
-
     TxSession session{};
     session.stats.clock = runningClock;
     session.stats.cellsPerSample = requestedCellsPerSample;
@@ -193,20 +215,31 @@ LIVE_REALTIME_ENTRY void transmit(uint8_t power, bool flow) {
     session.stats.damped = requestedCellsPerSample > 17u ||
         (requestedDamped && (requestedCellsPerSample == 14u || requestedCellsPerSample == 17u));
     const char* fault = nullptr;
-    if (!FrontendLink::begin(runningClock) ||
-        !FrontendLink::start(requestedCarrier, power, session.stats.cellsPerSample, session.stats.paced,
-                             session.stats.damped)) {
+    const bool linkStarted = FrontendLink::begin(runningClock) &&
+        FrontendLink::start(requestedCarrier, power, session.stats.cellsPerSample, session.stats.paced,
+                            session.stats.damped);
+    if (!linkStarted) {
         fault = "TX_LINK_START";
     } else {
         session.nextMillisecond = counter() + runningClock.cpuKHz;
-        if (prefillLink(session)) {
+        const auto prefill = prefillLink(session);
+        if (prefill == PrefillResult::Play) {
             fault = playLink(session);
         }
-        else if (!pcmStopRequested) fault = pcmTxProtocolError ? pcmTxProtocolError : "TX_ARM_TIMEOUT";
+        else if (prefill == PrefillResult::Fault) fault = pcmTxProtocolError ? pcmTxProtocolError : "TX_ARM_TIMEOUT";
     }
-    if (!finishLink(session) && !fault) fault = "TX_LINK_END";
+    // Finish a partially transmitted credit line before writing completion.
+    if (pcmCreditStage == PcmCreditStage::Send) {
+        const uint32_t until = counter() + runningClock.cpuKHz * 3u;
+        while (pcmCreditStage == PcmCreditStage::Send && int32_t(counter() - until) < 0) {
+            (void)pcmCreditStep(session.stats.millis);
+            LivePlatform::feed();
+        }
+    }
+    if (!finishLink(session, linkStarted) && !fault) fault = "TX_LINK_END";
     LivePlatform::restoreFrontendClock(runningClock);
-    uartFlushRx();
+    // A control line already queued after STOP belongs to the command loop.
+    if (pcmTxProtocolError && !pcmStopRequested) uartFlushRx();
 
     previousTx = session.stats;
     if (fault) {text("ERR ");text(fault);writeByte('\n');}

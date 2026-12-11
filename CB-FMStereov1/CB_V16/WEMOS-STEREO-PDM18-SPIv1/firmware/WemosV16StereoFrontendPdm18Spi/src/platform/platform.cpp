@@ -629,9 +629,24 @@ LIVE_CLOCK_CODE bool probeIq(uint32_t timeoutCycles = 0) {
     return done;
 }
 
+LIVE_CLOCK_CODE uint32_t uartDividerFor(uint32_t baud, uint32_t busKHz) {
+    if (!baud || busKHz < 20000u || busKHz > 175000u) return 0;
+    const uint32_t divider = (busKHz * 1000u + baud / 2) / baud;
+    return divider >= 16u && divider <= UartDividerMask ? divider : 0;
+}
+
+inline __attribute__((always_inline)) void applyUartDivider(uint32_t divider) {
+    if (!divider || (read32(UartDivider) & UartDividerMask) == divider) return;
+    write32(UartDivider, divider);
+    barrier();
+}
+
 LIVE_CLOCK_CODE void restore160() {
+    const uint32_t stockDivider = uartDividerFor(state.fastBaud, 80000u);
     drainUart();
     restoreStockProfile();
+    // Reestablish the wire speed before waiting for the quartz measurements.
+    applyUartDivider(stockDivider);
     measureClock();
     state.clock = measureClock();
     state.boosted = false;
@@ -760,11 +775,9 @@ LIVE_CLOCK_CODE Clock measureClock() {
 }
 
 LIVE_CLOCK_CODE void setUartBaud(uint32_t baud, Clock clock) {
-    if (!baud || clock.busKHz < 20000u || clock.busKHz > 175000u) return;
-    const uint32_t divider = (clock.busKHz * 1000u + baud / 2) / baud;
-    if (divider < 16u || divider > 0xfffffu) return;
-    write32(UartDivider, divider);
-    barrier();
+    const uint32_t divider = uartDividerFor(baud, clock.busKHz);
+    if (!divider) return;
+    applyUartDivider(divider);
     state.fastBaud = baud;
 }
 
@@ -821,11 +834,13 @@ bool boot160(Clock &clock) {
 LIVE_CLOCK_CODE bool boostFrontendClock(Clock &clock) {
     if (!state.booted || state.boosted || state.armed || state.receiving || sdkExclusive ||
         !goodClock(state.clock, false) || !gatesClosed()) return false;
+    const uint32_t boostDivider = uartDividerFor(state.fastBaud, 160000u);
     drainUart();
     beginSdkExclusive();
     if (sdkPrepareBoost(false)) {
         state.boosted = true;
         profile(BoostPll);
+        applyUartDivider(boostDivider);
         measureClock();
         state.clock = measureClock();
         if (goodClock(state.clock, true) && sdkClockProfile(BoostPll) && gatesClosed()) {

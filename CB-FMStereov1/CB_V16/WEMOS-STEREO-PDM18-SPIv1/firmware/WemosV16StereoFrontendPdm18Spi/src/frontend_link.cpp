@@ -17,8 +17,12 @@ constexpr unsigned WriteBytes = 34;
 constexpr unsigned StatusBytes = 5;
 constexpr unsigned PacketAckGuardUs = 50;
 constexpr unsigned StatusTurnaroundUs = 12;
-constexpr uint32_t Divider = 16;
-constexpr uint32_t ClockRegister = ((Divider - 1u) << 12) | ((Divider / 2u - 1u) << 6) | (Divider - 1u);
+constexpr uint32_t clockRegister(uint32_t divider) {
+    return ((divider - 1u) << 12) | ((divider / 2u - 1u) << 6) | (divider - 1u);
+}
+constexpr uint32_t StreamingClock = clockRegister(16);
+// An empty FINAL is outside audio streaming and waits for the rear to stop.
+constexpr uint32_t ControlClock = clockRegister(40);
 
 enum class Phase : uint8_t { Off, Idle, Queued, Writing, Gap, Reading, Fault };
 enum class Pending : uint8_t { PeerReady, Start, Block, Final };
@@ -30,6 +34,7 @@ uint32_t words[WireWords];
 uint32_t cyclesPerMs, cyclesPerUs;
 uint32_t eligible, expires, queuedAt, writeStartedAt;
 uint8_t expectedSequence, priorState;
+bool emptyFinal;
 
 inline __attribute__((always_inline)) bool reached(uint32_t now, uint32_t at) {
     return int32_t(now - at) >= 0;
@@ -80,7 +85,11 @@ LIVE_IRAM_SECTION("spiAck") bool acknowledge(uint32_t word0, uint32_t word1, uin
     }
     if (peer == 3u || (peer == 2u && pending != Pending::Final)) phase = Phase::Fault;
     const uint8_t expectedState = pending == Pending::Final ? 2u : 1u;
-    if (peer != expectedState || next != expectedSequence) return false;
+    if (peer != expectedState) return false;
+    // After START has acknowledged Active/0, only accepting a FINAL can
+    // produce Done. The terminal state also confirms an empty session when
+    // the first status byte is read as zero during the rear clock change.
+    if (next != expectedSequence && !(pending == Pending::Final && emptyFinal && next == 0u)) return false;
 
     ++stats.acknowledged;
     if (pending == Pending::Block) {
@@ -110,7 +119,7 @@ LIVE_IRAM_SECTION("spiLinkBegin") bool begin(LivePlatform::Clock clock) {
     SPI1C1 = 0;
     SPI1C2 = 0;
     GPMUX &= ~(1u << 9);
-    SPI1CLK = ClockRegister;
+    SPI1CLK = StreamingClock;
     SPI1U = SPIUMOSI | SPIUDUPLEX | SPIUSSE;
     SPI1P &= ~(1u << 29);
     LivePlatform::barrier();
@@ -223,8 +232,13 @@ LIVE_IRAM_SECTION("spiLinkStart") bool start(uint32_t carrierHz, uint8_t power, 
 
 LIVE_IRAM_SECTION("spiLinkPush") bool push(uint8_t sequence, bool final, unsigned samples,
                                             const uint8_t (&payload)[BytesPerBlock]) {
-    if (phase != Phase::Idle || !samples || samples > SamplesPerBlock || (!final && samples != SamplesPerBlock)) {
+    if (phase != Phase::Idle || samples > SamplesPerBlock || (!final && samples != SamplesPerBlock)) {
         return false;
+    }
+    emptyFinal = final && samples == 0u;
+    if (emptyFinal) {
+        SPI1CLK = ControlClock;
+        LivePlatform::barrier();
     }
     auto *packet = reinterpret_cast<uint8_t *>(words);
     packet[0] = WriteData;

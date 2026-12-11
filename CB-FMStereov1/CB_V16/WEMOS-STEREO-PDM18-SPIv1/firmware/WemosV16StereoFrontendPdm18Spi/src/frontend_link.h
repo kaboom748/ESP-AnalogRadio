@@ -15,7 +15,7 @@ struct Diagnostics {
     uint32_t peakWriteCycles;
 };
 
-// A final packet may contain fewer than SamplesPerBlock valid LE samples.
+// A final packet may hold zero to SamplesPerBlock valid LE samples.
 bool begin(LivePlatform::Clock clock);
 bool start(uint32_t carrierHz, uint8_t power, unsigned cellsPerSample, bool paced, bool damped);
 bool push(uint8_t sequence, bool final, unsigned samples, const uint8_t (&payload)[BytesPerBlock]);

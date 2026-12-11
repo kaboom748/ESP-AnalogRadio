@@ -194,8 +194,10 @@ inline __attribute__((always_inline)) bool addToChecksum() {
         wire.header = word;
         const uint8_t control = uint8_t(word >> 16);
         const unsigned count = control & CountMask;
+        // Only FINAL may carry zero samples. The unsigned range check
+        // keeps ordinary data headers on the same fast path.
         if (uint8_t(word) != BlockMarker || (control & ~(FinalFlag | CountMask)) ||
-            count == 0u || count > SamplesPerPacket) return linkError(LinkError::Header);
+            (count - 1u >= SamplesPerPacket && control != FinalFlag)) return linkError(LinkError::Header);
         if (uint8_t(word >> 8) != wire.sequence) return linkError(LinkError::Sequence);
         if (count > QueueSize - available()) return linkError(LinkError::Overflow);
         wire.samples = count;
@@ -690,7 +692,8 @@ LIVE_IRAM_SECTION("linkSession") __attribute__((noinline)) void runSession(const
             runCpu = linkClock.cpuKHz;
             publishStatus(LinkState::Active);
             stats.reason = prefill();
-            if (stats.reason == End::Complete) {
+            // Empty FINAL can end prefill without starting the PDM clock.
+            if (stats.reason == End::Complete && available()) {
                 if (request.damped) {
                     switch (request.cells) {
                         case 14u: play14Damped(stats); break;
@@ -729,7 +732,7 @@ void setupModulator() {
     if (!clockReady) return;
 
     setupSpiSlave();
-    sendUsbLine("PDM_MPX_READY\r\n");
+    sendUsbLine("PDM_MPX_READY\r\nOK WEMOV2 REAR\r\n");
 }
 
 void pollModulator() {

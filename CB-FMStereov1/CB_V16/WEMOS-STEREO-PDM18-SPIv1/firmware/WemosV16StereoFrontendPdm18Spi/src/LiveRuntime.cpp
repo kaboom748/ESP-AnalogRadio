@@ -169,6 +169,7 @@ void command(const char* c) {
     return;
   }
   if (starts(c,"DIAG")&&!*c) {
+    text("OK WEMOV2 FRONT\n");
     sessionDiagnostics(previousTx);
     #if LIVE_ENABLE_RX
     text("OK DIAG RX");
