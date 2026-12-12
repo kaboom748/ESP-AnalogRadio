@@ -1,3 +1,44 @@
+# CB FM Stereo V16 on ESP32-C5 V4
+
+This firmware derives from [ESP32C5v3](../ESP32C5v3/README.md) in `kaboom748/ESP-AnalogRadio` at commit `441209203011abb824e020dcdf3a6a7ef7cb5412`.
+
+## Build and connect
+
+Open [ESP32C5v4.ino](ESP32C5v4.ino) in Arduino IDE with **ESP32C5 Dev Module**, Arduino-ESP32 **3.3.12**, a **240 MHz** CPU, **DIO at 80 MHz**, **8 MB** flash, the `default_8MB` partition layout and PSRAM disabled. Use [Universal16v2](../CB_FM_STEREO-Universal16v2.html) over UART0 at **1,500,000 bit/s**. The bench used a CP210x USB-to-UART bridge.
+
+This checkout ships the source. The earlier release instructions refer to `ESP32C5v4-app.bin` at `0x10000` for a board with compatible V16 bootloader and partitions and `ESP32C5v4-merged.bin` at `0x0` for a complete installation. The merged image includes the bootloader and partition table. The original release instructions listed checksums in `firmware/SHA256SUMS.txt`. Use Arduino IDE to build and upload the source here.
+
+## Stereo compensation
+
+- `C5_V4_TX_COMPENSATION` corrects L−R gain and phase in the coprocessor's PCM12 multiplex. Set the Q14 I and Q coefficients with `C5_V4_TX_COMP_I_Q14` and `C5_V4_TX_COMP_Q_Q14` and the exact calibration frequency with `C5_V4_TX_COMP_FREQUENCY_HZ`. The PDM16 path uses the corrected table at that frequency.
+- `C5_V4_RX_COMPENSATION` enables a three-tap Q10 filter on L−R at 40 kS/s. The settings are `C5_V4_RX_TAP_NEW_Q10`, `C5_V4_RX_TAP_CENTER_Q10`, `C5_V4_RX_TAP_OLD_Q10`, `C5_V4_RX_HQ_ONLY`, `C5_V4_RX_CAL_CARRIER_HZ` and `C5_V4_RX_CAL_WINDOW_HZ`. The filter delays L+R by one sample to match L−R. RDS is tapped upstream.
+
+[build_opt.h](build_opt.h) enables both corrections by default. Each option can be set independently with `-D…=1` or `-D…=0`. V16 RF settings and serial formats remain compatible with V3.
+
+The source uses the second combined profile tested, with TX Q14 I/Q coefficients **16912 / 737** and RX Q10 taps **23 / 1091 / 14**. TX compensation applies at **2,442.3125 MHz**. RX compensation applies in HQ mode within ±1 kHz of the same carrier. V4 uses the V3 path outside these conditions.
+
+At nominal level, median separation increased from 31.67 to 41.83 dB in TX on the HackRF Pro and from 24.63 to 33.29 dB in RX on the C5. A separate C6 receiver recovered 24 groups from V4 versus 43 to 46 from V3 in the nominal RDS-only TX test, with incomplete RadioText in the V4 capture. On the C5 RX side, the combined profile recovered 49 groups under audio versus 37 to 40 with V3, and 41 in RDS-only mode versus 46 to 52 with V3. All three fields were complete in the C5 RDS-only V4 capture.
+
+## Why the V3-derived transmitter uses ±58.594 kHz deviation
+
+These implementations use two numerically controlled oscillators (NCOs) to produce identical RF carriers. The carriers combine constructively when they stay phase coherent and switch frequencies together.
+
+In the original firmware, changing frequency could require three RF register writes.
+
+- A common write sets the fractional bits of both NCOs.
+- Separate writes set the coarse bits of NCO 1 and NCO 2.
+
+Consecutive inline assembly writes still introduce a timing difference. At high PDM rates, this can cause phase errors, destructive interference, amplitude fluctuations and unwanted spectral components.
+
+<img width="1672" height="941" alt="ESP32-C5 FM deviation and NCO timing diagram" src="https://github.com/user-attachments/assets/4f9a2335-cdd5-4a0a-922b-b7b29d31dcc8" />
+
+The two processing blocks in the illustration are the main CPU and the low-power coprocessor.
+
+## Notes originales
+
+<details>
+<summary>Show the complete original README / Afficher le README d’origine</summary>
+
 # CB FM Stereo V16 — ESP32C5v4
 
 Ce firmware dérive du dossier `ESP32C5v3` au commit `441209203011abb824e020dcdf3a6a7ef7cb5412` de `kaboom748/ESP-AnalogRadio`.
@@ -31,3 +72,6 @@ In the original firmware, frequency changes can require three separate RF regist
 Even when executed consecutively in inline assembly, these separate writes can introduce a small timing difference between the two NCOs. At high PDM switching rates, this may cause phase errors, destructive interference, RF amplitude fluctuations and unwanted spectral components.
 
 <img width="1672" height="941" alt="ee4f7ba3-46c0-41da-b78a-86013a9b8c38" src="https://github.com/user-attachments/assets/4f9a2335-cdd5-4a0a-922b-b7b29d31dcc8" />
+
+
+</details>
