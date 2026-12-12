@@ -1,5 +1,7 @@
 <img width="569" height="837" alt="Capture d’écran 2026-12-12 142144" src="https://github.com/user-attachments/assets/2a6ff875-d620-45ec-bc4e-8f368e2d0c19" />
 <mark> BÊTA VERSION </mark>
+<img width="1024" height="1024" alt="433658996_1106001710668766_3175596967996827478_n" src="https://github.com/user-attachments/assets/899a7942-caf8-4af2-9009-d3868c550cee" />
+
  
 # C.B. SSB HQ
 
