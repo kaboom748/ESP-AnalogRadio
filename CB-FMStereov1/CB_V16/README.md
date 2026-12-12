@@ -13,9 +13,9 @@ ESP-AnalogRadio stereo FM, RF modulation, and RDS experiments on ESP8266 and ESP
 | Two WEMOS D1 minis (ESP8266) | [WEMOS SPI v2 · RAW320 RX3](WEMOS-STEREO-PDM18-SPIv2/README.md) | Latest tested WEMOS pair. The radio captures raw I/Q in RX and transmits in PDM18. The controller reconstructs RX, decodes stereo, and forwards audio and RDS I/Q. | [Universal16v6](CB_FM_STEREO-Universal16v6.html) |
 | Two WEMOS D1 minis (ESP8266) | [WEMOS SPI v1.1](WEMOS-STEREO-PDM18-SPIv1/README.md) | Earlier PDM18 duo. The controller handles RX with its hardware I/Q estimator. The second board handles TX. | [Universal16v6](CB_FM_STEREO-Universal16v6.html) |
 | One WEMOS D1 mini (ESP8266) | [Solo PDM13 K2 V3](ESP8266_PDM13_K2_320MHz_EXPERIMENTALv3/README.md) | One USB connection for TX and RX. Its 14-tap stereo resampler reduced the 22 kHz multiplex image compared with solo V2. The 320 MHz profile is experimental. | [Universal16v6](CB_FM_STEREO-Universal16v6.html) |
-| One ESP32 Classic | [Classic V4](ESP32v4/README.md) | PDM18 and the Classic RF comparison baseline, with real-time stereo and RDS over USB. | [Universal16v2](CB_FM_STEREO-Universal16v2.html) |
-| One ESP32-C5 | [C5 V4](ESP32C5v4/README.md) | PDM16 and frequency-specific stereo calibration. The C5 led the paired WEMOS v2 receive test on 1 kHz SINAD and RDS recovery. | [Universal16v2](CB_FM_STEREO-Universal16v2.html) |
-| One ESP32-C6 | [C6 V4](ESP32C6v4/README.md) | PDM10 and frequency-specific stereo calibration. The V4 notes give both the separation gains and the RDS results. | [Universal16v2](CB_FM_STEREO-Universal16v2.html) |
+| One ESP32 Classic | [Classic V4](ESP32v4/README.md) | PDM18 and the Classic RF comparison baseline, with real-time stereo and RDS over USB. | [Universal16v6](CB_FM_STEREO-Universal16v6.html) |
+| One ESP32-C5 | [C5 V4](ESP32C5v4/README.md) | PDM16 and frequency-specific stereo calibration. The C5 led the paired WEMOS v2 receive test on 1 kHz SINAD and RDS recovery. | [Universal16v6](CB_FM_STEREO-Universal16v6.html) |
+| One ESP32-C6 | [C6 V4](ESP32C6v4/README.md) | PDM10 and frequency-specific stereo calibration. The V4 notes give both the separation gains and the RDS results. | [Universal16v6](CB_FM_STEREO-Universal16v6.html) |
 
 Use a browser with Web Serial support and select the controller or single board at **1,500,000 baud**. The COM labels below are examples from the test bench. Move **Stereo Blend** toward Mono for less hiss on a weak signal, or toward Stereo for wider separation. The **75 µs de-emphasis** setting can be switched back on.
 
