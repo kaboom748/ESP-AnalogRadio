@@ -32,20 +32,6 @@ Use a browser with Web Serial support and select the controller or single board 
 
 Use 3.3 V SPI logic, short wires, and a shared ground. Keep the radio's D8 low during reset. To reproduce the bench setup, power the boards through separate USB cables and leave their 5 V pins unjoined. If using the optional 5 V jumper, unplug the radio USB and check that the controller's USB source can supply both boards. Select **HQ** in Universal16v6 to reproduce the SPI v2 receive settings. The [SPI v2 README](WEMOS-STEREO-PDM18-SPIv2/README.md) gives the build settings, figures and measurements.
 
-## Later local builds
-
-These projects have separate local firmware packages. Their source folders are outside the supplied V16 snapshot.
-
-| Build | Status and advantage | Host |
-| --- | --- | --- |
-| **ESP32 Classic V5** | Local TX speaker-monitor release. A MAX98357A plays the right channel during TX. USB still carries RX. V5 matched V4's digital RF counters on the tested program. Final spectral and speaker measurements are open. | Universal16v2 |
-| **ESP32 Classic V6 I²S** | Prototype with TX and RX speaker monitoring. Median RX PCMR SINAD measured 13.54 dB with local RX monitoring disabled and 12.07 dB enabled. | Universal16v2 |
-| **DUAL-ESP32v1 PDM36** | Later dual Classic prototype. The second board runs a third-order PDM36 modulator at 4.32 million cells/s. The 45-second run completed with no reported missed cells or SPI errors. | Universal16v6 |
-| **DUAL-ESP32v1 PDM80** | Earlier dual Classic prototype at 9.60 million cells/s. The RF level differed between the V4 and PDM80 takes, so the comparison leaves the audio gain from the modulator alone unresolved. | Universal16v6 |
-| **Solo WEMOS RAW V4** | Experimental raw-I/Q RX on one D1 mini. Solo V3 kept higher measured SINAD and stereo separation in the same-board test. | Universal16v6 |
-
-For **V5/V6 speaker wiring**, connect GPIO18 to BCLK, GPIO19 to LRCLK/LRC, GPIO23 to DIN, GPIO25 to SD_MODE for the right channel, and GND to GND. The breakout needs its own appropriate VIN supply and the speaker goes across its two speaker terminals. GPIO25 targets about 1.05 V. GPIO26 stays free.
-
 ### Connect two Classic ESP32 boards
 
 Both DUAL-ESP32 variants use this wiring. On the bench, **COM27** was the controller and RX board, **COM28** was the TX modulator, and only the controller spoke to Universal16v6.
