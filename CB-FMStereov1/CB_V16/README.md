@@ -1,3 +1,5 @@
+*** La réception sur ESP8266 reste encore à corriger... Pour le moment FM MONO est un compromis... Cependant l'émission est très correcte.
+
 <img width="1024" height="1536" alt="Image ChatGPT 11 déc  2026, 16_21_14" src="https://github.com/user-attachments/assets/fe9b8aa4-5736-4dfa-bf98-504f9c4dceff" />
 
 "crypt.mp4....  exemple de cryptage analogique réussi de mon côté en circuit fermé. MAIS JE NE VOUS DONNERAI PAS LA RECETTE. On a pas le droit en radioamateur"
