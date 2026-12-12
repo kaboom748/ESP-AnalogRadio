@@ -1,4 +1,4 @@
-*** La réception sur ESP8266 reste encore à corriger... Pour le moment FM MONO est un compromis... Cependant l'émission FM STEREO est très correcte.
+*** PROBLÈME CORRIGÉ SUR LA RÉCEPTION AVEC 2 ESP8266 EN SPI... ON A UNE QUALITÉ DE RÉCEPTION POTABLE COMME LES ESP32
 
 <img width="1024" height="1536" alt="Image ChatGPT 11 déc  2026, 16_21_14" src="https://github.com/user-attachments/assets/fe9b8aa4-5736-4dfa-bf98-504f9c4dceff" />
 
