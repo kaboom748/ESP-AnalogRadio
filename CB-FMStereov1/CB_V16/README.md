@@ -1,3 +1,7 @@
+*** PROBLÈME CORRIGÉ SUR LA RÉCEPTION AVEC 2 ESP8266 EN SPI... ON A UNE QUALITÉ DE RÉCEPTION POTABLE COMME LES ESP32 (WEMOS-STEREO-PDM18-SPIv2)
+
+<img width="1024" height="1536" alt="Image ChatGPT 11 déc  2026, 16_21_14" src="https://github.com/user-attachments/assets/fe9b8aa4-5736-4dfa-bf98-504f9c4dceff" />
+
 # CB FM Stereo V16
 
 ESP-AnalogRadio stereo FM, RF modulation, and RDS experiments on ESP8266 and ESP32. Use this overview to choose a firmware and its Web Serial page. [Notes originales de l’auteur en français](#notes-originales-de-lauteur)
@@ -60,10 +64,6 @@ The earlier [Universal16v1 page](CB_FM_STEREO-Universal16v1.html) and the [close
 ## Notes originales de l’auteur
 
 Les commentaires et illustrations d’origine suivent intégralement. Les précisions ci-dessus donnent le contexte des mesures et des anciennes instructions.
-
-*** PROBLÈME CORRIGÉ SUR LA RÉCEPTION AVEC 2 ESP8266 EN SPI... ON A UNE QUALITÉ DE RÉCEPTION POTABLE COMME LES ESP32 (WEMOS-STEREO-PDM18-SPIv2)
-
-<img width="1024" height="1536" alt="Image ChatGPT 11 déc  2026, 16_21_14" src="https://github.com/user-attachments/assets/fe9b8aa4-5736-4dfa-bf98-504f9c4dceff" />
 
 "crypt.mp4....  exemple de cryptage analogique réussi de mon côté en circuit fermé. MAIS JE NE VOUS DONNERAI PAS LA RECETTE. On a pas le droit en radioamateur"
 
