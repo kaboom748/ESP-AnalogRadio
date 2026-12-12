@@ -1,3 +1,5 @@
+<mark> BÊTA VERSION </mark>
+ 
 # C.B. SSB HQ
 
 Experimental 2.4 GHz single-sideband transceiver for two ESP8266 WEMOS D1 mini boards. The project combines the wiring and two-board split of WEMOS SPI v2 with the polar transmitter of SSBTestv1 and the complex receiver of SSB Receiver HQ. The RF board starts transmission when its audio queue is ready. The controller measures frequency error while the program is on air.
