@@ -36,21 +36,6 @@ Use a browser with Web Serial support and select the controller or single board 
 
 Use 3.3 V SPI logic, short wires, and a shared ground. Keep the radio's D8 low during reset. To reproduce the bench setup, power the boards through separate USB cables and leave their 5 V pins unjoined. If using the optional 5 V jumper, unplug the radio USB and check that the controller's USB source can supply both boards. Select **HQ** in Universal16v6 to reproduce the SPI v2 receive settings. The [SPI v2 README](WEMOS-STEREO-PDM18-SPIv2/README.md) gives the build settings, figures and measurements.
 
-### Connect two Classic ESP32 boards
-
-Both DUAL-ESP32 variants use this wiring. On the bench, **COM27** was the controller and RX board, **COM28** was the TX modulator, and only the controller spoke to Universal16v6.
-
-| Signal | Controller | Modulator | Direction |
-| --- | --- | --- | --- |
-| SCK | GPIO18 | GPIO18 | Controller → modulator |
-| MOSI | GPIO23 | GPIO23 | Controller → modulator |
-| MISO | GPIO19 | GPIO19 | Modulator → controller |
-| CS | GPIO5 | GPIO5 | Controller → modulator |
-| READY | GPIO21 | GPIO21 | Modulator → controller |
-| Ground | GND | GND | Common |
-
-Use SPI mode 3 at 4 MHz, short 3.3 V signal wires, separate USB power and a common ground. Leave the power pins unjoined. Load both firmwares from the same PDM36 or PDM80 package.
-
 ## Documentation checks
 
 - The Classic and C6 illustrations label RF output **76–108 MHz**. The documented V16 tests use a carrier near **2.442 GHz**. The 2.16 MHz figure for Classic is its internal PDM18 cell rate.
