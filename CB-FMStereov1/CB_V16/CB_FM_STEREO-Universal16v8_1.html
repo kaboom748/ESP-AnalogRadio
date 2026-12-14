@@ -3309,8 +3309,8 @@ registerProcessor('cb-radio', CBRadio);
 (function settingsController() {
   'use strict';
   const defaults = () => ({
-    profile: 'original', txGain: true, txDc: true, txResample: true, txLimiter: false, txEmphasis: false,
-    rxEmphasis: false, rxResample: true, rxSquelch: true, rxKlear: false,
+    profile: 'original', txGain: true, txDc: true, txResample: true, txLimiter: false, txEmphasis: true,
+    rxEmphasis: true, rxResample: true, rxSquelch: true, rxKlear: false,
     rxVolume: true, rxOutputClamp: true, rxEq: true, rxLimiter: true,
   });
   const settings = defaults();
@@ -3319,7 +3319,7 @@ registerProcessor('cb-radio', CBRadio);
     settings.rxEq = !eq.bypass;
     settings.rxLimiter = eq.limiter !== false;
   }
-  let timeConstant = 75;
+  let timeConstant = 50;
   const powers = [...document.querySelectorAll('[data-emphasis-power]')];
   const constants = [...document.querySelectorAll('[data-audio-emphasis]')];
   const readouts = [...document.querySelectorAll('[data-emphasis-label]')];
