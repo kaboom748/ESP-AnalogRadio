@@ -1,5 +1,6 @@
 <mark>ESP-AnalogRadio/CB-FMStereov1/CB_V16 - ESP8266 ESP32-C5 ESP32-C6 ESP32 SUPPORTED</mark>
 “Don’t be afraid to overclock the ESP8266. It handles it just fine at 320mhz.”
+<img width="811" height="340" alt="Capture d’écran 2026-12-15 194118" src="https://github.com/user-attachments/assets/7a70c7b7-0779-445c-8d3a-b18bae0ad90b" />
 
 <mark>CB-FMStereov1/CB_V16/WEMOS-STEREO-PDM18-SPIv2 - QUALITY PROBLEM SOLVED IN RX with 2 esp8266 in spi (320+320=640mhz DSP combined cpu)</mark>
 
