@@ -1,3 +1,4 @@
+<img width="809" height="301" alt="Capture d’écran 2026-12-15 194118" src="https://github.com/user-attachments/assets/63633777-ba9c-4c32-aa6e-97132db2e852" />
 *** PROBLÈME CORRIGÉ SUR LA RÉCEPTION AVEC 2 ESP8266 EN SPI... ON A UNE QUALITÉ DE RÉCEPTION POTABLE COMME LES ESP32 (WEMOS-STEREO-PDM18-SPIv2)
 *** RX FINE for ESP8266 may help in certain circumstances with some cards.
 
