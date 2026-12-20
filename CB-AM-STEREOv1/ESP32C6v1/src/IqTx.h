@@ -1,0 +1,25 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+#pragma once
+#include <stdbool.h>
+#include <stdint.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+/* prepare/key/off/release run outside the timing loop, with RX stopped.
+ * Use the actual rounded LO to translate the C-QUAM waveform in software.
+ * The caller owns sample pacing, stream duration, and release on exit. */
+bool iq_tx_prepare(uint64_t carrier_hz, unsigned apwr);
+bool iq_tx_key(void);
+unsigned iq_tx_limit(void);
+void iq_tx_write(int i, int q);
+bool iq_tx_ok(void);
+void iq_tx_off(void);
+void iq_tx_release(void);
+uint64_t iq_tx_lo_hz(void);
+const char *iq_tx_error(void);
+
+#ifdef __cplusplus
+}
+#endif
