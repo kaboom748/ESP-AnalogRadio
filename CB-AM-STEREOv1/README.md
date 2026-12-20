@@ -1,4 +1,3 @@
-<img width="970" height="680" alt="Capture d’écran 2026-12-20 114134" src="https://github.com/user-attachments/assets/81ff9f00-bc32-4f75-9e27-35d53caa3c36" />
 # CB AM Stereo V1 · C-QUAM on ESP8266 and ESP32
 
 Can a Wemos D1 mini send two channels of audio on one AM carrier? This project uses the ESP's radio hardware to generate and receive **C-QUAM stereo**. Each board is a half-duplex transceiver. A browser handles the microphone, playback, tuning and controls over USB serial.
