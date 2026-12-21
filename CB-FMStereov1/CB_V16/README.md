@@ -1,3 +1,5 @@
+ESP32-S3 Supported
+
 <img width="1874" height="861" alt="Capture d’écran 2026-12-18 122107" src="https://github.com/user-attachments/assets/9fa0b3f9-333c-4f7e-ab49-7c0a9218837e" />
 
 *** PROBLÈME CORRIGÉ SUR LA RÉCEPTION AVEC 2 ESP8266 EN SPI... ON A UNE QUALITÉ DE RÉCEPTION POTABLE COMME LES ESP32 (WEMOS-STEREO-PDM18-SPIv2)
