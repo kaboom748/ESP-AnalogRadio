@@ -6,7 +6,7 @@ LE ESP32-S3 est SURPRENANT en FM Stéréo
 
 <mark>CB-FMStereov1/CB_V16/WEMOS-STEREO-PDM18-SPIv2 - QUALITY PROBLEM SOLVED IN RX with 2 esp8266 in spi (320+320=640mhz DSP combined cpu)</mark>
 
-<img width="1672" height="941" alt="ee4f7ba3-46c0-41da-b78a-86013a9b8c38" src="https://github.com/user-attachments/assets/30a9d355-424f-490b-8172-a2a241b1bdec" />
+<img width="3360" height="1890" alt="ESP32-S3-PDM24" src="https://github.com/user-attachments/assets/85172ae9-db5d-4ce5-940d-d6491018d78e" />
 <img width="1024" height="1536" alt="Image ChatGPT 4 déc  2026, 15_34_28" src="https://github.com/user-attachments/assets/7851c7b7-9c00-474f-aa73-4cf93e0ed0d4" />
 
 V16 use coprocessor and PDM 10,16 and 18 cells
