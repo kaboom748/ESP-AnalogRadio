@@ -1,3 +1,5 @@
+<img width="3360" height="1890" alt="ESP32-S3-PDM24" src="https://github.com/user-attachments/assets/d8b44f54-a1c3-4e97-b222-e1da29461705" />
+
 # CB FM Stereo V16 pour ESP32-S3 · ESP32S3v1
 
 Version expérimentale 1.1 du 21 décembre 2026, dérivée de [ESP32v4](https://github.com/kaboom748/ESP-AnalogRadio/tree/00c9bdca36af14af8753045bd472b5be542cbd9c/CB-FMStereov1/CB_V16/ESP32v4). Les sources modifiées conservent les mentions des auteurs et la licence GPL. Le fichier LICENSE se trouve à la racine de l’archive.
