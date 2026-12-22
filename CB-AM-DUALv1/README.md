@@ -1,4 +1,6 @@
 BÊTA-VERSION STEREO (use AM MONO TX)
+"Je ne passerai pas plus de temps que ça sur ce projet AM, c'Est seulement une preuve de concept. Il y aurait moyen d'optimiser ça mieux que ça.... MAIS je me concentre sur la FM stéréo et un peu sur le ISB Stéréo"
+
 
 <img width="1065" height="881" alt="Capture d’écran 2026-12-21 222000" src="https://github.com/user-attachments/assets/7401e7d0-5655-4425-b989-3e9c4b0a2467" />
 # CB AM Dual HQ · paired NCO + ASK · build 2.2
